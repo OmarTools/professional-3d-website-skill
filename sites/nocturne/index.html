@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nocturne — a fictional motion studio that makes brands move</title>
+  <meta name="description" content="Nocturne is a fictional motion studio. A kinetic 3D design study: type, colour and shape that move together, built with procedural Three.js geometry.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a0a12'/%3E%3Ccircle cx='16' cy='16' r='8' fill='none' stroke='%23d9ff3a' stroke-width='3'/%3E%3Ccircle cx='16' cy='16' r='2.4' fill='%23ff5d7a'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-chapter="hero">
+  <a class="skip" href="#work">Skip to the work</a>
+
+  <div id="stage" class="stage" aria-hidden="true">
+    <canvas id="scene"></canvas>
+    <div id="fallback" class="fallback" hidden>
+      <div class="fallback-ring" aria-hidden="true"></div>
+      <p>The moving 3D sculpture could not load on this device. All of the words are below.</p>
+    </div>
+  </div>
+
+  <header class="masthead">
+    <a class="logo" href="#top" aria-label="Nocturne, back to top">
+      <span class="logo-dot" aria-hidden="true"></span>
+      <span>Nocturne</span>
+    </a>
+    <nav aria-label="Chapters">
+      <a href="#work">Work</a>
+      <a href="#motion">Motion</a>
+      <a href="#studio">Studio</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="chapter hero" id="top" data-chapter="hero" data-accent="#d9ff3a" aria-labelledby="hero-title">
+      <div class="column">
+        <p class="kicker"><span>Nocturne</span><span class="dot" aria-hidden="true">●</span><span>Motion studio · fictional</span></p>
+        <h1 id="hero-title" class="kinetic display">We make brands move.</h1>
+        <p class="lead">Nocturne is an invented motion studio. This page is a design study: a kinetic playground where type, colour and shape move together, never on their own.</p>
+        <div class="actions">
+          <a class="btn primary" href="#work">See the work</a>
+          <button class="btn ghost" type="button" id="toggle-motion" aria-pressed="false">Pause motion</button>
+        </div>
+        <p class="fine">Scroll for three chapters. Move the pointer to lean the sculpture. Drag to throw it into a spin.</p>
+      </div>
+    </section>
+
+    <section class="chapter" id="work" data-chapter="work" data-accent="#ff5d7a" aria-labelledby="work-title">
+      <div class="column wide">
+        <p class="kicker"><span>01</span><span class="dot" aria-hidden="true">●</span><span>Selected motion</span></p>
+        <h2 id="work-title" class="kinetic display">Three ways to stay awake.</h2>
+        <div class="cards">
+          <article class="card">
+            <span class="card-num">01</span>
+            <h3>Lumen FM — Station ident</h3>
+            <p>A twelve-second ident that turns a radio dial into a ring of light.</p>
+            <ul class="tags" aria-label="Disciplines"><li>Title</li><li>Sound</li><li>Loop</li></ul>
+          </article>
+          <article class="card">
+            <span class="card-num">02</span>
+            <h3>Halo Park — Opening titles</h3>
+            <p>Bold letters orbit a slow sun while the park wakes up.</p>
+            <ul class="tags" aria-label="Disciplines"><li>Titles</li><li>3D</li><li>Type</li></ul>
+          </article>
+          <article class="card">
+            <span class="card-num">03</span>
+            <h3>Kite — Launch film</h3>
+            <p>One product, forty seconds, no cuts. Just momentum.</p>
+            <ul class="tags" aria-label="Disciplines"><li>Film</li><li>Grading</li><li>Motion</li></ul>
+          </article>
+        </div>
+        <p class="fine">Every studio, project and client on this page is invented for this study. No real work is shown or claimed.</p>
+      </div>
+    </section>
+
+    <section class="chapter" id="motion" data-chapter="motion" data-accent="#a78bff" aria-labelledby="motion-title">
+      <div class="column">
+        <p class="kicker"><span>02</span><span class="dot" aria-hidden="true">●</span><span>How it moves</span></p>
+        <h2 id="motion-title" class="kinetic display">Tempo is a feeling.</h2>
+        <p>Nothing on this page sits still by accident. Lean the pointer to tilt the form. Drag across the page to throw it into a spin. Then change the tempo and watch every layer answer at once.</p>
+        <div class="controls">
+          <label class="range" for="tempo">Tempo <output id="tempo-out" for="tempo">1.0×</output>
+            <input type="range" id="tempo" min="0.2" max="2.4" step="0.1" value="1">
+          </label>
+        </div>
+        <dl class="rhythm">
+          <div><dt>Pointer</dt><dd>Leans the whole sculpture on two axes</dd></div>
+          <div><dt>Drag</dt><dd>Hurls the spin and lets it slow down on its own</dd></div>
+          <div><dt>Scroll</dt><dd>Opens the particle shell and shifts the accent colour</dd></div>
+        </dl>
+        <p class="fine">With reduced motion turned on, the sculpture starts still and the type does not animate. The tempo and the play button still work when you ask for them.</p>
+      </div>
+    </section>
+
+    <section class="chapter" id="studio" data-chapter="studio" data-accent="#d9ff3a" aria-labelledby="studio-title">
+      <div class="column">
+        <p class="kicker"><span>03</span><span class="dot" aria-hidden="true">●</span><span>The studio</span></p>
+        <h2 id="studio-title" class="kinetic display">Small crew, loud frames.</h2>
+        <table class="record">
+          <caption class="sr-only">Invented facts about the fictional studio Nocturne</caption>
+          <tbody>
+            <tr><th scope="row">Founded</th><td>An invented year, in an invented room</td></tr>
+            <tr><th scope="row">Crew</th><td>Three animators, one sound person, one very patient producer</td></tr>
+            <tr><th scope="row">House rule</th><td>No stiff frames. If it does not move with intent, it does not leave the room</td></tr>
+          </tbody>
+        </table>
+        <p class="contact">Start something: <a href="mailto:studio@nocturne.example">studio@nocturne.example</a></p>
+        <p class="fine">Nocturne is a fictional studio invented for this design study. “Lumen FM”, “Halo Park” and “Kite” are invented projects. The page uses procedural geometry and a canvas gradient only: no photos, no downloaded models.</p>
+        <footer class="foot">
+          <span>Nocturne · a fictional motion studio</span>
+          <a href="#top">Back to the top</a>
+        </footer>
+      </div>
+    </section>
+  </main>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <span>Motion</span><span class="star">✦</span><span>Type</span><span class="star">✦</span><span>3D</span><span class="star">✦</span><span>Colour</span><span class="star">✦</span><span>Rhythm</span><span class="star">✦</span>
+      <span>Motion</span><span class="star">✦</span><span>Type</span><span class="star">✦</span><span>3D</span><span class="star">✦</span><span>Colour</span><span class="star">✦</span><span>Rhythm</span><span class="star">✦</span>
+    </div>
+  </div>
+
+  <noscript>
+    <div class="noscript-note">This page shows a moving 3D sculpture when JavaScript is available. All text, the work, the motion notes and the studio record are readable without it.</div>
+  </noscript>
+
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>

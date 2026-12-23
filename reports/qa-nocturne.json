@@ -1,0 +1,292 @@
+{
+  "url": "http://127.0.0.1:8140/",
+  "checked_at": "2026-12-23T13:40:35+0300",
+  "environment": {
+    "browser": "Playwright Chromium (headless, software WebGL)",
+    "desktop": {
+      "width": 1440,
+      "height": 900
+    },
+    "mobile": {
+      "width": 390,
+      "height": 844
+    }
+  },
+  "checks": [
+    {
+      "id": "console",
+      "status": "pass",
+      "detail": "no console errors or page errors on load"
+    },
+    {
+      "id": "requests",
+      "status": "pass",
+      "detail": "HTTP 200; no failed requests"
+    },
+    {
+      "id": "document",
+      "status": "pass",
+      "detail": {
+        "title": "Nocturne — a fictional motion studio that makes brands move",
+        "h1": "We make brands move.",
+        "headings": 7,
+        "skipLink": "Skip to the work"
+      }
+    },
+    {
+      "id": "labels",
+      "status": "pass",
+      "detail": "9 links/buttons named, 1 fields labelled, 0 images with alt"
+    },
+    {
+      "id": "contrast",
+      "status": "pass",
+      "detail": "44 text nodes sampled; none below WCAG AA thresholds"
+    },
+    {
+      "id": "keyboard",
+      "status": "pass",
+      "detail": "10 tab stops observed; all show an outline or shadow"
+    },
+    {
+      "id": "canvas",
+      "status": "pass",
+      "detail": {
+        "present": true,
+        "box": {
+          "x": 0,
+          "y": 0,
+          "width": 1440,
+          "height": 900,
+          "backingW": 1440,
+          "backingH": 900
+        },
+        "stddev": [
+          70.6,
+          74.9,
+          48.9
+        ],
+        "distinctSampleColors": 3786,
+        "flat": false,
+        "attempts": 1
+      }
+    },
+    {
+      "id": "overflow_desktop",
+      "status": "pass",
+      "detail": {
+        "scrollW": 1440,
+        "clientW": 1440
+      }
+    },
+    {
+      "id": "vitals",
+      "status": "pass",
+      "detail": {
+        "observed": {
+          "lcpMs": 172,
+          "lcpElement": "H1.kinetic",
+          "cls": 0,
+          "domContentLoadedMs": 279,
+          "loadMs": 279,
+          "requests": 4,
+          "transferKiB": 1318.9
+        },
+        "flags": [],
+        "note": "lab values from one headless software-GL run; not field data, INP not measured"
+      }
+    },
+    {
+      "id": "overflow_mobile",
+      "status": "pass",
+      "detail": {
+        "scrollW": 390,
+        "clientW": 390
+      }
+    },
+    {
+      "id": "tap_targets",
+      "status": "pass",
+      "detail": "8 targets measured; none under 24x24 CSS px (1 inline links and 1 range sliders skipped)"
+    },
+    {
+      "id": "reduced_motion",
+      "status": "pass",
+      "detail": {
+        "error": null,
+        "console": [],
+        "failed": [],
+        "runningCssOrWebAnimations": 0,
+        "note": "a clean load does not prove rAF or WebGL motion stopped; check the screenshot and the code"
+      }
+    },
+    {
+      "id": "no_javascript",
+      "status": "pass",
+      "detail": {
+        "h1Visible": true,
+        "h1": "We make brands move.",
+        "visibleWords": 403,
+        "noscriptElements": 1
+      }
+    }
+  ],
+  "data": {
+    "document": {
+      "lang": "en",
+      "title": "Nocturne — a fictional motion studio that makes brands move",
+      "metaDescription": "Nocturne is a fictional motion studio. A kinetic 3D design study: type, colour and shape that move together, built with procedural Three.js geometry.",
+      "h1": [
+        "We make brands move."
+      ],
+      "headingCount": 7,
+      "headingJumps": [],
+      "duplicateIds": [],
+      "skipLink": "Skip to the work"
+    },
+    "labels": {
+      "controls": 9,
+      "namelessControls": [],
+      "fields": 1,
+      "unlabeledFields": [],
+      "images": 0,
+      "imagesWithoutAlt": []
+    },
+    "contrast": {
+      "sampled": 44,
+      "issues": []
+    },
+    "keyboard": [
+      {
+        "tag": "a",
+        "text": "Skip to the work",
+        "outline": "solid 2px rgb(217, 255, 58)",
+        "boxShadow": "no",
+        "visibleIndicator": true
+      },
+      {
+        "tag": "a",
+        "text": "Nocturne, back to top",
+        "outline": "solid 2px rgb(217, 255, 58)",
+        "boxShadow": "no",
+        "visibleIndicator": true
+      },
+      {
+        "tag": "a",
+        "text": "Work",
+        "outline": "solid 2px rgb(217, 255, 58)",
+        "boxShadow": "no",
+        "visibleIndicator": true
+      },
+      {
+        "tag": "a",
+        "text": "Motion",
+        "outline": "solid 2px rgb(217, 255, 58)",
+        "boxShadow": "no",
+        "visibleIndicator": true
+      },
+      {
+        "tag": "a",
+        "text": "Studio",
+        "outline": "solid 2px rgb(217, 255, 58)",
+        "boxShadow": "no",
+        "visibleIndicator": true
+      },
+      {
+        "tag": "a",
+        "text": "See the work",
+        "outline": "solid 2px rgb(217, 255, 58)",
+        "boxShadow": "yes",
+        "visibleIndicator": true
+      },
+      {
+        "tag": "button",
+        "text": "Pause motion",
+        "outline": "solid 2px rgb(217, 255, 58)",
+        "boxShadow": "no",
+        "visibleIndicator": true
+      },
+      {
+        "tag": "input",
+        "text": "1",
+        "outline": "solid 2px rgb(217, 255, 58)",
+        "boxShadow": "no",
+        "visibleIndicator": true
+      },
+      {
+        "tag": "a",
+        "text": "studio@nocturne.example",
+        "outline": "solid 2px rgb(217, 255, 58)",
+        "boxShadow": "no",
+        "visibleIndicator": true
+      },
+      {
+        "tag": "a",
+        "text": "Back to the top",
+        "outline": "solid 2px rgb(217, 255, 58)",
+        "boxShadow": "no",
+        "visibleIndicator": true
+      }
+    ],
+    "canvas": {
+      "present": true,
+      "box": {
+        "x": 0,
+        "y": 0,
+        "width": 1440,
+        "height": 900,
+        "backingW": 1440,
+        "backingH": 900
+      },
+      "stddev": [
+        70.6,
+        74.9,
+        48.9
+      ],
+      "distinctSampleColors": 3786,
+      "flat": false,
+      "attempts": 1
+    },
+    "overflow_desktop": {
+      "scrollW": 1440,
+      "clientW": 1440
+    },
+    "vitals": {
+      "lcpMs": 172,
+      "lcpElement": "H1.kinetic",
+      "cls": 0,
+      "domContentLoadedMs": 279,
+      "loadMs": 279,
+      "requests": 4,
+      "transferKiB": 1318.9
+    },
+    "mobile": {
+      "overflow": {
+        "scrollW": 390,
+        "clientW": 390
+      },
+      "tap": {
+        "tested": 8,
+        "inlineLinksSkipped": 1,
+        "uaControlsSkipped": 1,
+        "small": []
+      },
+      "console": [],
+      "failed": []
+    },
+    "reduced_motion": {
+      "running": 0,
+      "console": [],
+      "failed": []
+    },
+    "no_javascript": {
+      "h1Visible": true,
+      "words": 403
+    }
+  },
+  "summary": {
+    "pass": 13,
+    "fail": 0,
+    "warn": 0
+  }
+}

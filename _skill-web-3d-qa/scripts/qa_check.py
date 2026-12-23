@@ -265,15 +265,24 @@ def canvas_shot(page, shots_dir, name):
     if clip["width"] < 2 or clip["height"] < 2:
         info["flat"] = True
         return info
-    png = page.screenshot(clip=clip, timeout=90000)
+    # Software WebGL (and slow devices) can need several seconds for the first frame.
+    # Retry a few times before calling the canvas flat, so a slow start is not reported as a failure.
+    attempts = 6
+    for attempt in range(1, attempts + 1):
+        png = page.screenshot(clip=clip, timeout=90000)
+        im = Image.open(io.BytesIO(png)).convert("RGB").resize((96, 96))
+        stat = ImageStat.Stat(im)
+        info["stddev"] = [round(v, 1) for v in stat.stddev]
+        pixels = im.get_flattened_data() if hasattr(im, "get_flattened_data") else im.getdata()
+        info["distinctSampleColors"] = len(set(pixels))
+        info["flat"] = max(stat.stddev) < 2.0 or info["distinctSampleColors"] < 4
+        info["attempts"] = attempt
+        if not info["flat"]:
+            break
+        if attempt < attempts:
+            page.wait_for_timeout(900)
     if shots_dir:
         (Path(shots_dir) / name).write_bytes(png)
-    im = Image.open(io.BytesIO(png)).convert("RGB").resize((96, 96))
-    stat = ImageStat.Stat(im)
-    info["stddev"] = [round(v, 1) for v in stat.stddev]
-    pixels = im.get_flattened_data() if hasattr(im, "get_flattened_data") else im.getdata()
-    info["distinctSampleColors"] = len(set(pixels))
-    info["flat"] = max(stat.stddev) < 2.0 or info["distinctSampleColors"] < 4
     return info
 
 

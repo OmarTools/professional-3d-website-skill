@@ -21,8 +21,12 @@ This repository holds a separate piece of work from the earlier `website-skill-b
 | `reports/v2.3-upgrade.md` | Rendering and asset-toolchain research, v2.3 changes, the asset skill, and the `glb_audit.py` self-test. |
 | `reports/verification-round.md` | Negative test of the QA harness (broken page caught) and a real run of gltf-transform, glTF-Validator, and `glb_audit.py` on Khronos sample GLBs. |
 | `reports/qa-negative-test.json` | Raw result of the QA harness on the deliberately broken test page (9 expected fails, exit 2). |
+| `reports/v2.3-benchmark-nocturne.md` | How v2.3 was applied to the Nocturne motion site, the QA evidence, defects fixed, and limits. |
+| `reports/qa-nocturne.json` | Raw QA-harness result for Nocturne (13 pass, 0 fail, 0 warn). |
 | `reports/qa-harness-tide-clock.json` | Result of the companion QA harness on the benchmark site (13 pass, 0 fail, 0 warn). |
-| `sites/tide-clock/` | Benchmark site: Orrin Tidal Instruments, a fictional tide-clock studio. |
+| `sites/tide-clock/` | Benchmark site 1: Orrin Tidal Instruments, a fictional tide-clock studio (built with v2.1). |
+| `sites/nocturne/` | Benchmark site 2: Nocturne, a fictional motion studio; kinetic type, moving sculpture, tempo control (built with v2.3). |
+| `screenshots/nocturne/`, `screenshots/nocturne-qa/` | Chapter screenshots and QA-harness screenshots for Nocturne. |
 | `screenshots/tide-clock/` | Desktop, mobile, reduced-motion, and no-JavaScript screenshots. |
 | `screenshots/qa-harness/` | Screenshots taken by the QA harness (desktop, mobile, reduced motion, no JavaScript). |
 | `tools/` | Validation, coverage probe, reproducible v2.1 build, and browser capture scripts. |
@@ -35,17 +39,20 @@ This repository holds a separate piece of work from the earlier `website-skill-b
 - v2.2 adds dated platform facts the research file could not contain: Three.js r188 and `WebGPURenderer` status, R3F v9/v10, WebGPU shipping versions, Gaussian-splat renderers and budgets, AI-generated asset gates and license caveats, glTF extension and 3D Tiles status, Core Web Vitals and delivery budgets, WCAG 2.2 and European Accessibility Act scope.
 - The new companion skill `_skill-web-3d-qa/` ran on the benchmark site: first run found two real mobile tap-target defects (a 22 px label and a 17 px link); both were fixed in CSS; the final run passed 13 of 13 checks.
 - Verification round: the QA harness caught all nine intended faults on a deliberately broken page; gltf-transform 4.5.1 and glTF-Validator 2.0.0-dev.3.10 ran on three Khronos sample GLBs. Two reference corrections came out of it: the CLI does not chain transforms in one call, and `etc1s`/`uastc` need KTX-Software installed. `glb_audit.py` matched validator triangle counts on the real files.
+- Second benchmark: `sites/nocturne/`, a kinetic motion-studio page built with v2.3. The QA harness gives 13 pass, 0 fail, 0 warn; two real defects were found and fixed during capture (spaces lost in the split hero heading; an opaque `main` hiding the mobile sculpture band), and the harness gained a retry for slow first frames.
 - v2.3 adds Three.js r170–r188 rendering rules (colour and tone mapping, shadows, `PCFSoftShadowMap` removed in r186, `LightProbe` removed in r188, pass-chain order, WebGL context loss, batching) and `references/asset-pipeline.md` (glTF Transform and KTX2 commands, validator limits, splat delivery, licences, AI world tools). The new `_skill-web-3d-assets/` skill adds `glb_audit.py`, tested on synthetic GLB files: pass, warning, budget fail, and unreadable file cases all returned the expected exit codes.
 - v2.1 was then used to build `sites/tide-clock/`: procedural Three.js geometry, a printed canvas dial, three selectable parts, an exploded view, a working gear-train view, a three-finish configurator saved to `localStorage`, a chapter-based camera, keyboard control, reduced-motion and no-WebGL/no-JavaScript fallbacks.
 
-## Run the benchmark site
+## Run the benchmark sites
 
 ```bash
-python -m http.server 8137 --directory sites/tide-clock
-# open http://127.0.0.1:8137/
+python -m http.server 8137 --directory sites/tide-clock      # http://127.0.0.1:8137/
+python -m http.server 8140 --directory sites/nocturne        # http://127.0.0.1:8140/
 ```
 
-The site uses no build step. Three.js r170 is vendored at `sites/tide-clock/vendor/three.module.js` with its MIT licence (`THREE-LICENSE.txt`); there are no other dependencies and no network requests.
+Nocturne controls: scroll through four chapters (the accent colour and the particle shell answer); move the pointer to lean the sculpture; drag (mouse) to throw it into a spin; change Tempo; use Pause/Play motion. Reduced motion starts it paused; without WebGL or JavaScript the text remains.
+
+Both sites use no build step. Each vendors Three.js r170 at `vendor/three.module.js` with its MIT licence (`THREE-LICENSE.txt`); there are no other dependencies and no network requests.
 
 Controls: scroll to move between chapters; drag the instrument to tilt it; click a part in the 3D view or use the part buttons (keyboard accessible); use "Show the parts apart"; run or pause the movement and change its speed; choose a finish. Append `?qa=1` for the deterministic capture mode (pixel ratio 1, instant transitions).
 
@@ -66,6 +73,7 @@ python tools/patch_v21.py          # rebuild _skill-v2.1/SKILL.md from the v2.0 
 python tools/patch_v22.py          # rebuild _skill-v2.2/SKILL.md from the v2.1 snapshot
 python tools/patch_v23.py          # rebuild _skill-v2.3/SKILL.md from the v2.2 snapshot
 python tools/capture_tide_clock.py # screenshots + reports/qa-tide-clock.json (Playwright Chromium)
+python tools/capture_nocturne.py   # chapter screenshots for sites/nocturne
 
 # companion QA harness (with the site server running on 127.0.0.1:8137):
 python _skill-web-3d-qa/scripts/qa_check.py --url http://127.0.0.1:8137/ --out reports/qa-harness.json --shots screenshots/qa-harness
@@ -85,5 +93,6 @@ python tools/test_qa_negative.py
 - The coverage probe is a keyword check, not a semantic proof. See `reports/skill-audit.md`.
 - The QA harness checks one page load in headless Chromium: it does not replace interaction tests, manual review, or real-device testing. See `_skill-web-3d-qa/SKILL.md` section 5 and `reports/v2.2-upgrade.md` section 6.
 - Platform facts in v2.2 were checked on 23 December 2026 from official and project sources. Re-check them before relying on them; the reference file has a "how to re-check" table.
+- Nocturne's drag-to-spin, pointer lean, tempo slider, and context-loss handler were not exercised by an automated test; no real GPU, phone, Safari, Firefox, or screen reader was used. See `reports/v2.3-benchmark-nocturne.md` section 5.
 - The asset toolchain commands in v2.3 come from official docs and were not executed on this machine. `glb_audit.py` was tested only on synthetic uncompressed cube files, not on real compressed or animated models. See `reports/v2.3-upgrade.md` section 6.
 - Screenshots taken under software WebGL can differ slightly in shading from a hardware GPU.

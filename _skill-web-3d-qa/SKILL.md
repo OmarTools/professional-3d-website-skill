@@ -32,7 +32,7 @@ Script: `scripts/qa_check.py` (Python 3 + Playwright with Chromium).
 | `labels` | Images without `alt`; buttons and links without an accessible name; form fields without a label | Whether the accessible name makes sense |
 | `contrast` | Contrast ratio of sampled text against the first opaque ancestor background (WCAG AA thresholds: 4.5:1 normal, 3:1 large) | Text over images, gradients, or canvas; hover and focus states |
 | `keyboard` | First ten Tab stops, and whether each focused element shows an outline or shadow | Whether the focus order is logical, or whether every widget is operable |
-| `canvas` | Canvas element has a real size and its screenshot is not a single flat colour (WebGL is drawing) | Whether the drawing is correct, the right model, or smooth |
+| `canvas` | Canvas element has a real size and its screenshot is not a single flat colour (WebGL is drawing). Retries up to 6 times, 0.9 s apart, so a slow first frame on software WebGL is not called flat; records `attempts` | Whether the drawing is correct, the right model, or smooth |
 | `overflow` | Horizontal overflow at desktop (1440×900) and mobile (390×844) | Broken layout inside a scroll container |
 | `vitals` | Lab LCP, lab CLS, DOMContentLoaded and load time, request count, transfer bytes | Field data (INP, real-device Core Web Vitals) |
 | `tap_targets` | Visible links, buttons, and fields smaller than 24×24 CSS px on mobile (WCAG 2.2 SC 2.5.8), with inline sentence links skipped | Whether the spacing exception applies |
