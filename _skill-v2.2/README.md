@@ -4,7 +4,7 @@ A provider-neutral AI skill for planning, art-directing, designing, engineering,
 
 ## Contents
 
-- `SKILL.md` — core skill: 23 chapters, workflow, quality gates, reference library (1,801 lines).
+- `SKILL.md` — core skill: 23 chapters, workflow, quality gates, reference library (1,800 lines).
 - `references/creative-direction.md` — load when choosing a concept, reviewing composition, typography, or a finished page.
 - `references/interaction-systems.md` — load for configurators, planners, editors, node graphs, persistence, and the browser test loop.
 - `references/brand-systems.md` — load for existing brands, flexible and motion identities, and identity QA.
