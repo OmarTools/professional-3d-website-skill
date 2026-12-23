@@ -4,7 +4,10 @@
     "console": [],
     "failed_requests": []
   },
-  "mobile": {},
+  "mobile": {
+    "horizontal_overflow": false,
+    "console": []
+  },
   "errors": [],
   "checks": {
     "fallback_hidden_on_desktop": true,
@@ -21,6 +24,9 @@
     "page_background": "rgb(237, 231, 217)",
     "keyboard_part_press": "true",
     "focus_visible_outline": "solid",
-    "sections": 5
+    "sections": 5,
+    "reduced_motion_run_button": "RUN THE MOVEMENT",
+    "nojs_h1_visible": true,
+    "nojs_noscript_text": "This page shows an interactive 3D model when JavaScript is available. All text, the part descriptions, the finish options, and the record are readable without it."
   }
 }
