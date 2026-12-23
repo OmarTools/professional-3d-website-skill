@@ -1,0 +1,26 @@
+{
+  "url": "http://127.0.0.1:60787/index.html?qa=1",
+  "desktop": {
+    "console": [],
+    "failed_requests": []
+  },
+  "mobile": {},
+  "errors": [],
+  "checks": {
+    "fallback_hidden_on_desktop": true,
+    "h1": "The tide keeps its own time.",
+    "part_dial_pressed": "true",
+    "part_note_after_drum": "Drum",
+    "explode_checked": true,
+    "run_button_text": "PAUSE THE MOVEMENT",
+    "movement_note": "Movement",
+    "run_button_after_toggle": "RUN THE MOVEMENT",
+    "finish_summary_steel": "Blackened steel \u00b7 graphite with a low sheen. The choice is remembered on this device.",
+    "stored_document": "{\"documentVersion\":1,\"finish\":\"steel\"}",
+    "finish_after_reload": "steel",
+    "page_background": "rgb(237, 231, 217)",
+    "keyboard_part_press": "true",
+    "focus_visible_outline": "solid",
+    "sections": 5
+  }
+}
