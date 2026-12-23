@@ -1,0 +1,426 @@
+{
+  "url": "http://127.0.0.1:8139/",
+  "checked_at": "2026-12-23T13:23:21+0300",
+  "environment": {
+    "browser": "Playwright Chromium (headless, software WebGL)",
+    "desktop": {
+      "width": 1440,
+      "height": 900
+    },
+    "mobile": {
+      "width": 390,
+      "height": 844
+    }
+  },
+  "checks": [
+    {
+      "id": "console",
+      "status": "fail",
+      "detail": [
+        {
+          "type": "error",
+          "text": "deliberate console error for the QA negative test"
+        },
+        {
+          "type": "error",
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)"
+        },
+        {
+          "type": "pageerror",
+          "text": "deliberate uncaught error for the QA negative test"
+        }
+      ]
+    },
+    {
+      "id": "requests",
+      "status": "fail",
+      "detail": {
+        "httpStatus": 200,
+        "failed": [],
+        "httpErrors": [
+          {
+            "url": "http://127.0.0.1:8139/missing-image.png",
+            "status": 404
+          }
+        ]
+      }
+    },
+    {
+      "id": "document",
+      "status": "fail",
+      "detail": [
+        "missing <html lang>",
+        "missing meta description",
+        "heading jump H1 -> H3 (Skipped heading level)",
+        "duplicate id #dup",
+        "no skip link (first in-page link before main content)"
+      ]
+    },
+    {
+      "id": "labels",
+      "status": "fail",
+      "detail": [
+        {
+          "unnamedControls": [
+            "<button><svg width=\"16\" height=\"16\"><rect width=\"16\" height=\"16\" fill=\"#000\"></rect></svg>"
+          ]
+        },
+        {
+          "unlabeledFields": [
+            "<input type=\"text\">"
+          ]
+        },
+        {
+          "imagesWithoutAlt": [
+            "missing-image.png"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "contrast",
+      "status": "fail",
+      "detail": {
+        "sampledTextNodes": 4,
+        "issues": [
+          {
+            "text": "Low contrast grey text on a white backgrou",
+            "ratio": 1.61,
+            "need": 4.5,
+            "fg": "rgb(204, 204, 204)",
+            "bg": "rgb(255, 255, 255)",
+            "bgImage": false,
+            "fontSize": 16,
+            "fontWeight": 400,
+            "tag": "p",
+            "cls": "low"
+          }
+        ],
+        "note": "bgImage=true entries need a manual check"
+      }
+    },
+    {
+      "id": "keyboard",
+      "status": "pass",
+      "detail": "8 tab stops observed; all show an outline or shadow"
+    },
+    {
+      "id": "canvas",
+      "status": "fail",
+      "detail": {
+        "present": true,
+        "box": {
+          "x": 0,
+          "y": 250.6,
+          "width": 300,
+          "height": 150,
+          "backingW": 300,
+          "backingH": 150
+        },
+        "stddev": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "distinctSampleColors": 1,
+        "flat": true
+      }
+    },
+    {
+      "id": "overflow_desktop",
+      "status": "fail",
+      "detail": {
+        "scrollW": 1600,
+        "clientW": 1440
+      }
+    },
+    {
+      "id": "vitals",
+      "status": "pass",
+      "detail": {
+        "observed": {
+          "lcpMs": 164,
+          "lcpElement": "P",
+          "cls": 0,
+          "domContentLoadedMs": 100,
+          "loadMs": 100,
+          "requests": 2,
+          "transferKiB": 2.8
+        },
+        "flags": [],
+        "note": "lab values from one headless software-GL run; not field data, INP not measured"
+      }
+    },
+    {
+      "id": "overflow_mobile",
+      "status": "fail",
+      "detail": {
+        "scrollW": 1600,
+        "clientW": 390
+      }
+    },
+    {
+      "id": "tap_targets",
+      "status": "warn",
+      "detail": {
+        "tested": 3,
+        "inlineLinksSkipped": 0,
+        "uaControlsSkipped": 0,
+        "smallerThan24px": [
+          {
+            "tag": "button",
+            "text": "tiny",
+            "w": 16,
+            "h": 16
+          },
+          {
+            "tag": "input",
+            "text": "",
+            "w": 177,
+            "h": 21
+          }
+        ],
+        "note": "checkbox/radio measured by their label; WCAG 2.2 SC 2.5.8 allows an exception when 24px circles around targets do not overlap"
+      }
+    },
+    {
+      "id": "reduced_motion",
+      "status": "fail",
+      "detail": {
+        "error": null,
+        "console": [
+          {
+            "type": "error",
+            "text": "deliberate console error for the QA negative test"
+          },
+          {
+            "type": "error",
+            "text": "Failed to load resource: the server responded with a status of 404 (File not found)"
+          },
+          {
+            "type": "pageerror",
+            "text": "deliberate uncaught error for the QA negative test"
+          }
+        ],
+        "failed": [],
+        "runningCssOrWebAnimations": 0,
+        "note": "a clean load does not prove rAF or WebGL motion stopped; check the screenshot and the code"
+      }
+    },
+    {
+      "id": "no_javascript",
+      "status": "pass",
+      "detail": {
+        "h1Visible": true,
+        "h1": "Negative QA test page",
+        "visibleWords": 83,
+        "noscriptElements": 0
+      }
+    }
+  ],
+  "data": {
+    "document": {
+      "lang": "",
+      "title": "Negative QA test page",
+      "metaDescription": "",
+      "h1": [
+        "Negative QA test page"
+      ],
+      "headingCount": 2,
+      "headingJumps": [
+        "H1 -> H3 (Skipped heading level)"
+      ],
+      "duplicateIds": [
+        "dup"
+      ],
+      "skipLink": ""
+    },
+    "labels": {
+      "controls": 2,
+      "namelessControls": [
+        "<button><svg width=\"16\" height=\"16\"><rect width=\"16\" height=\"16\" fill=\"#000\"></rect></svg>"
+      ],
+      "fields": 1,
+      "unlabeledFields": [
+        "<input type=\"text\">"
+      ],
+      "images": 1,
+      "imagesWithoutAlt": [
+        "missing-image.png"
+      ]
+    },
+    "contrast": {
+      "sampled": 4,
+      "issues": [
+        {
+          "text": "Low contrast grey text on a white backgrou",
+          "ratio": 1.61,
+          "need": 4.5,
+          "fg": "rgb(204, 204, 204)",
+          "bg": "rgb(255, 255, 255)",
+          "bgImage": false,
+          "fontSize": 16,
+          "fontWeight": 400,
+          "tag": "p",
+          "cls": "low"
+        }
+      ]
+    },
+    "keyboard": [
+      {
+        "tag": "button",
+        "text": "",
+        "outline": "auto 1px rgb(16, 16, 16)",
+        "boxShadow": "no",
+        "visibleIndicator": true
+      },
+      {
+        "tag": "button",
+        "text": "tiny",
+        "outline": "auto 1px rgb(16, 16, 16)",
+        "boxShadow": "no",
+        "visibleIndicator": true
+      },
+      {
+        "tag": "input",
+        "text": "",
+        "outline": "auto 1px rgb(16, 16, 16)",
+        "boxShadow": "no",
+        "visibleIndicator": true
+      },
+      {
+        "tag": "button",
+        "text": "",
+        "outline": "auto 1px rgb(16, 16, 16)",
+        "boxShadow": "no",
+        "visibleIndicator": true
+      },
+      {
+        "tag": "button",
+        "text": "tiny",
+        "outline": "auto 1px rgb(16, 16, 16)",
+        "boxShadow": "no",
+        "visibleIndicator": true
+      },
+      {
+        "tag": "input",
+        "text": "",
+        "outline": "auto 1px rgb(16, 16, 16)",
+        "boxShadow": "no",
+        "visibleIndicator": true
+      },
+      {
+        "tag": "button",
+        "text": "",
+        "outline": "auto 1px rgb(16, 16, 16)",
+        "boxShadow": "no",
+        "visibleIndicator": true
+      },
+      {
+        "tag": "button",
+        "text": "tiny",
+        "outline": "auto 1px rgb(16, 16, 16)",
+        "boxShadow": "no",
+        "visibleIndicator": true
+      }
+    ],
+    "canvas": {
+      "present": true,
+      "box": {
+        "x": 0,
+        "y": 250.6,
+        "width": 300,
+        "height": 150,
+        "backingW": 300,
+        "backingH": 150
+      },
+      "stddev": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "distinctSampleColors": 1,
+      "flat": true
+    },
+    "overflow_desktop": {
+      "scrollW": 1600,
+      "clientW": 1440
+    },
+    "vitals": {
+      "lcpMs": 164,
+      "lcpElement": "P",
+      "cls": 0,
+      "domContentLoadedMs": 100,
+      "loadMs": 100,
+      "requests": 2,
+      "transferKiB": 2.8
+    },
+    "mobile": {
+      "overflow": {
+        "scrollW": 1600,
+        "clientW": 390
+      },
+      "tap": {
+        "tested": 3,
+        "inlineLinksSkipped": 0,
+        "uaControlsSkipped": 0,
+        "small": [
+          {
+            "tag": "button",
+            "text": "tiny",
+            "w": 16,
+            "h": 16
+          },
+          {
+            "tag": "input",
+            "text": "",
+            "w": 177,
+            "h": 21
+          }
+        ]
+      },
+      "console": [
+        {
+          "type": "error",
+          "text": "deliberate console error for the QA negative test"
+        },
+        {
+          "type": "error",
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)"
+        },
+        {
+          "type": "pageerror",
+          "text": "deliberate uncaught error for the QA negative test"
+        }
+      ],
+      "failed": []
+    },
+    "reduced_motion": {
+      "running": 0,
+      "console": [
+        {
+          "type": "error",
+          "text": "deliberate console error for the QA negative test"
+        },
+        {
+          "type": "error",
+          "text": "Failed to load resource: the server responded with a status of 404 (File not found)"
+        },
+        {
+          "type": "pageerror",
+          "text": "deliberate uncaught error for the QA negative test"
+        }
+      ],
+      "failed": []
+    },
+    "no_javascript": {
+      "h1Visible": true,
+      "words": 83
+    }
+  },
+  "summary": {
+    "pass": 3,
+    "fail": 9,
+    "warn": 1
+  }
+}

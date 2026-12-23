@@ -19,6 +19,8 @@ This repository holds a separate piece of work from the earlier `website-skill-b
 | `reports/qa-tide-clock.json` | Raw browser check results for the benchmark site (`tools/capture_tide_clock.py`). |
 | `reports/v2.2-upgrade.md` | What the December 2026 research found, v2.2 changes, the new QA skill, and the defects its first runs found. |
 | `reports/v2.3-upgrade.md` | Rendering and asset-toolchain research, v2.3 changes, the asset skill, and the `glb_audit.py` self-test. |
+| `reports/verification-round.md` | Negative test of the QA harness (broken page caught) and a real run of gltf-transform, glTF-Validator, and `glb_audit.py` on Khronos sample GLBs. |
+| `reports/qa-negative-test.json` | Raw result of the QA harness on the deliberately broken test page (9 expected fails, exit 2). |
 | `reports/qa-harness-tide-clock.json` | Result of the companion QA harness on the benchmark site (13 pass, 0 fail, 0 warn). |
 | `sites/tide-clock/` | Benchmark site: Orrin Tidal Instruments, a fictional tide-clock studio. |
 | `screenshots/tide-clock/` | Desktop, mobile, reduced-motion, and no-JavaScript screenshots. |
@@ -32,6 +34,7 @@ This repository holds a separate piece of work from the earlier `website-skill-b
 - v2.1 keeps the v2.0 text, adds new subsections to chapters 3, 4, 5, 13, 14, 19, 20, 21, and 22, and moves detail into four reference files that are loaded only when a project needs them.
 - v2.2 adds dated platform facts the research file could not contain: Three.js r188 and `WebGPURenderer` status, R3F v9/v10, WebGPU shipping versions, Gaussian-splat renderers and budgets, AI-generated asset gates and license caveats, glTF extension and 3D Tiles status, Core Web Vitals and delivery budgets, WCAG 2.2 and European Accessibility Act scope.
 - The new companion skill `_skill-web-3d-qa/` ran on the benchmark site: first run found two real mobile tap-target defects (a 22 px label and a 17 px link); both were fixed in CSS; the final run passed 13 of 13 checks.
+- Verification round: the QA harness caught all nine intended faults on a deliberately broken page; gltf-transform 4.5.1 and glTF-Validator 2.0.0-dev.3.10 ran on three Khronos sample GLBs. Two reference corrections came out of it: the CLI does not chain transforms in one call, and `etc1s`/`uastc` need KTX-Software installed. `glb_audit.py` matched validator triangle counts on the real files.
 - v2.3 adds Three.js r170–r188 rendering rules (colour and tone mapping, shadows, `PCFSoftShadowMap` removed in r186, `LightProbe` removed in r188, pass-chain order, WebGL context loss, batching) and `references/asset-pipeline.md` (glTF Transform and KTX2 commands, validator limits, splat delivery, licences, AI world tools). The new `_skill-web-3d-assets/` skill adds `glb_audit.py`, tested on synthetic GLB files: pass, warning, budget fail, and unreadable file cases all returned the expected exit codes.
 - v2.1 was then used to build `sites/tide-clock/`: procedural Three.js geometry, a printed canvas dial, three selectable parts, an exploded view, a working gear-train view, a three-finish configurator saved to `localStorage`, a chapter-based camera, keyboard control, reduced-motion and no-WebGL/no-JavaScript fallbacks.
 
@@ -70,6 +73,9 @@ python _skill-web-3d-qa/scripts/qa_check.py --url http://127.0.0.1:8137/ --out r
 # asset audit (dependency-free; test file generator writes to reports/_audit-test):
 python _skill-web-3d-assets/scripts/glb_audit.py path/to/model.glb --out reports/model-audit.json
 python tools/test_glb_audit.py && python _skill-web-3d-assets/scripts/glb_audit.py reports/_audit-test/cube.glb
+
+# negative test of the QA harness (writes reports/_qa-negative-test/, serve it and run qa_check against it):
+python tools/test_qa_negative.py
 ```
 
 ## Honest limits

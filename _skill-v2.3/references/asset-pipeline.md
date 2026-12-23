@@ -29,8 +29,10 @@ gltf-transform prune delivery.glb delivery-final.glb              # remove unuse
 
 All-in-one alternative: `gltf-transform optimize input.glb output.glb --compress draco --texture-compress webp`. Check the defaults with `gltf-transform help optimize`; they are not right for every asset.
 
-Rules:
-- Run steps in order and measure the file and the first render after each lossy step (`--ratio` keeps that fraction of vertices).
+Rules (checked by running gltf-transform 4.5.1 on 23 December 2026):
+- Run **one command per step**. The CLI does not chain transforms in one call: `gltf-transform weld simplify dedup prune in.glb out.glb` fails with the `weld` synopsis. Give each command its own input and output file.
+- `etc1s` and `uastc` in gltf-transform need the KTX-Software `ktx` program (4.4.0 or newer) on the PATH. Without it the command stops with `Command "ktx" not found`. Install KTX-Software, or use `webp`/`avif` instead.
+- Measure the file and the first render after each lossy step (`--ratio` keeps that fraction of vertices). Observed on Khronos sample model DamagedHelmet (3.77 MB, 15,452 triangles): `webp` gave 1.82 MB; `optimize --compress draco --texture-compress webp` gave 1.34 MB; `resize --width 1024 --height 1024` gave 1.25 MB; `weld` then `simplify --ratio 0.5` then `dedup` then `prune` gave 3.68 MB and 12,378 triangles. On the tiny BoxTextured model (5.96 KB), `meshopt` made the file slightly larger (6.36 KB) because of compression overhead.
 - Meshopt and Draco both need a decoder at run time. Compression shrinks transfer, not automatically decode time or GPU memory; measure on a phone.
 - Use `inspect` after every change, not only at the end.
 - Check the flags for your installed version with `gltf-transform help <command>`.
@@ -61,7 +63,7 @@ Khronos glTF-Validator checks glTF 2.0 structure and data: JSON and GLB structur
 
 It does not prove that:
 - the model looks right, fits the art direction, or performs well;
-- unsupported extensions are correct (they are reported as unsupported, not validated);
+- unsupported extensions are correct. Observed with validator 2.0.0-dev.3.10 on 23 December 2026: Draco and Meshopt outputs validated with 0 errors, but the validator reported the extensions as `UNSUPPORTED_EXTENSION` (cannot validate); the DamagedHelmet sample also returned a real warning (`MESH_PRIMITIVE_GENERATED_TANGENT_SPACE`);
 - compressed geometry is fully checked (an open Khronos issue, https://github.com/KhronosGroup/glTF-Validator/issues/235, reports checks missing inside Draco meshes).
 
 Always validate in the target runtime as well. For a quick structural and budget check without network access, use `scripts/glb_audit.py` from the companion skill `_skill-web-3d-assets/`.

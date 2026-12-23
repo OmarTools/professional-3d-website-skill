@@ -18,6 +18,14 @@ Adds rendering correctness and recovery practices for Three.js r170–r188, and 
 
 - `references/asset-pipeline.md` — source versus delivery copies, provenance record, glTF Transform commands, KTX2/Basis creation and `KTX2Loader`, glTF-Validator limits, Gaussian splat conversion (SOG, SPZ, LOD), asset source licences, AI world generation table (Marble, Skybox AI, HY-World 2.0, Genie 4, Tripo, Meshy), and a delivery checklist.
 
+### After verification (2026-12-23)
+
+`references/asset-pipeline.md` was corrected after running the tools with gltf-transform 4.5.1 and gltf-validator 2.0.0-dev.3.10 on Khronos sample GLBs:
+
+- The CLI does not chain transforms in one command; run one command per step.
+- `etc1s` and `uastc` need the KTX-Software `ktx` binary (4.4.0+) on the PATH; without it they stop with `Command "ktx" not found`. Use `webp`/`avif` or install KTX-Software.
+- Added measured size and triangle examples and the observed validator behaviour on compressed files.
+
 ### Unchanged
 
 - The four v2.1 reference files, `platform-state-2026.md`, and the skill folders v2.0, v2.1, v2.2.
