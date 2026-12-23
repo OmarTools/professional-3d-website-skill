@@ -1,0 +1,290 @@
+{
+  "url": "http://127.0.0.1:8138/",
+  "checked_at": "2026-12-23T13:07:34+0300",
+  "environment": {
+    "browser": "Playwright Chromium (headless, software WebGL)",
+    "desktop": {
+      "width": 1440,
+      "height": 900
+    },
+    "mobile": {
+      "width": 390,
+      "height": 844
+    }
+  },
+  "checks": [
+    {
+      "id": "console",
+      "status": "pass",
+      "detail": "no console errors or page errors on load"
+    },
+    {
+      "id": "requests",
+      "status": "pass",
+      "detail": "HTTP 200; no failed requests"
+    },
+    {
+      "id": "document",
+      "status": "pass",
+      "detail": {
+        "title": "Orrin Tidal Instruments — The tide keeps its own time",
+        "h1": "The tide keeps its own time.",
+        "headings": 9,
+        "skipLink": "Skip to the record"
+      }
+    },
+    {
+      "id": "labels",
+      "status": "pass",
+      "detail": "17 links/buttons named, 5 fields labelled, 0 images with alt"
+    },
+    {
+      "id": "contrast",
+      "status": "pass",
+      "detail": "53 text nodes sampled; none below WCAG AA thresholds"
+    },
+    {
+      "id": "keyboard",
+      "status": "pass",
+      "detail": "10 tab stops observed; all show an outline or shadow"
+    },
+    {
+      "id": "canvas",
+      "status": "pass",
+      "detail": {
+        "present": true,
+        "box": {
+          "x": 0,
+          "y": 0,
+          "width": 1440,
+          "height": 900,
+          "backingW": 1440,
+          "backingH": 900
+        },
+        "stddev": [
+          41.4,
+          44.8,
+          50.7
+        ],
+        "distinctSampleColors": 2289,
+        "flat": false
+      }
+    },
+    {
+      "id": "overflow_desktop",
+      "status": "pass",
+      "detail": {
+        "scrollW": 1440,
+        "clientW": 1440
+      }
+    },
+    {
+      "id": "vitals",
+      "status": "pass",
+      "detail": {
+        "observed": {
+          "lcpMs": 176,
+          "lcpElement": "H1",
+          "cls": 0,
+          "domContentLoadedMs": 299,
+          "loadMs": 299,
+          "requests": 5,
+          "transferKiB": 1337.1
+        },
+        "flags": [],
+        "note": "lab values from one headless software-GL run; not field data, INP not measured"
+      }
+    },
+    {
+      "id": "overflow_mobile",
+      "status": "pass",
+      "detail": {
+        "scrollW": 390,
+        "clientW": 390
+      }
+    },
+    {
+      "id": "tap_targets",
+      "status": "pass",
+      "detail": "19 targets measured; none under 24x24 CSS px (1 inline links and 1 range sliders skipped)"
+    },
+    {
+      "id": "reduced_motion",
+      "status": "pass",
+      "detail": {
+        "error": null,
+        "console": [],
+        "failed": [],
+        "runningCssOrWebAnimations": 0,
+        "note": "a clean load does not prove rAF or WebGL motion stopped; check the screenshot and the code"
+      }
+    },
+    {
+      "id": "no_javascript",
+      "status": "pass",
+      "detail": {
+        "h1Visible": true,
+        "h1": "The tide keeps its own time.",
+        "visibleWords": 539,
+        "noscriptElements": 1
+      }
+    }
+  ],
+  "data": {
+    "document": {
+      "lang": "en",
+      "title": "Orrin Tidal Instruments — The tide keeps its own time",
+      "metaDescription": "Orrin Tidal Instruments (a fictional studio) presents the Haldon tide clock: a hand-finished brass instrument that reads the tide, explained in three parts.",
+      "h1": [
+        "The tide keeps its own time."
+      ],
+      "headingCount": 9,
+      "headingJumps": [],
+      "duplicateIds": [],
+      "skipLink": "Skip to the record"
+    },
+    "labels": {
+      "controls": 17,
+      "namelessControls": [],
+      "fields": 5,
+      "unlabeledFields": [],
+      "images": 0,
+      "imagesWithoutAlt": []
+    },
+    "contrast": {
+      "sampled": 53,
+      "issues": []
+    },
+    "keyboard": [
+      {
+        "tag": "a",
+        "text": "Skip to the record",
+        "outline": "solid 2px rgb(30, 74, 66)",
+        "boxShadow": "no",
+        "visibleIndicator": true
+      },
+      {
+        "tag": "a",
+        "text": "Instrument",
+        "outline": "solid 2px rgb(30, 74, 66)",
+        "boxShadow": "no",
+        "visibleIndicator": true
+      },
+      {
+        "tag": "a",
+        "text": "Keeping time",
+        "outline": "solid 2px rgb(30, 74, 66)",
+        "boxShadow": "no",
+        "visibleIndicator": true
+      },
+      {
+        "tag": "a",
+        "text": "Finish",
+        "outline": "solid 2px rgb(30, 74, 66)",
+        "boxShadow": "no",
+        "visibleIndicator": true
+      },
+      {
+        "tag": "a",
+        "text": "Record",
+        "outline": "solid 2px rgb(30, 74, 66)",
+        "boxShadow": "no",
+        "visibleIndicator": true
+      },
+      {
+        "tag": "a",
+        "text": "Examine the instrument",
+        "outline": "solid 2px rgb(30, 74, 66)",
+        "boxShadow": "no",
+        "visibleIndicator": true
+      },
+      {
+        "tag": "button",
+        "text": "Open at the dial",
+        "outline": "solid 2px rgb(30, 74, 66)",
+        "boxShadow": "no",
+        "visibleIndicator": true
+      },
+      {
+        "tag": "button",
+        "text": "01Dial",
+        "outline": "solid 2px rgb(30, 74, 66)",
+        "boxShadow": "no",
+        "visibleIndicator": true
+      },
+      {
+        "tag": "button",
+        "text": "02Drum",
+        "outline": "solid 2px rgb(30, 74, 66)",
+        "boxShadow": "no",
+        "visibleIndicator": true
+      },
+      {
+        "tag": "button",
+        "text": "03Movement",
+        "outline": "solid 2px rgb(30, 74, 66)",
+        "boxShadow": "no",
+        "visibleIndicator": true
+      }
+    ],
+    "canvas": {
+      "present": true,
+      "box": {
+        "x": 0,
+        "y": 0,
+        "width": 1440,
+        "height": 900,
+        "backingW": 1440,
+        "backingH": 900
+      },
+      "stddev": [
+        41.4,
+        44.8,
+        50.7
+      ],
+      "distinctSampleColors": 2289,
+      "flat": false
+    },
+    "overflow_desktop": {
+      "scrollW": 1440,
+      "clientW": 1440
+    },
+    "vitals": {
+      "lcpMs": 176,
+      "lcpElement": "H1",
+      "cls": 0,
+      "domContentLoadedMs": 299,
+      "loadMs": 299,
+      "requests": 5,
+      "transferKiB": 1337.1
+    },
+    "mobile": {
+      "overflow": {
+        "scrollW": 390,
+        "clientW": 390
+      },
+      "tap": {
+        "tested": 19,
+        "inlineLinksSkipped": 1,
+        "uaControlsSkipped": 1,
+        "small": []
+      },
+      "console": [],
+      "failed": []
+    },
+    "reduced_motion": {
+      "running": 0,
+      "console": [],
+      "failed": []
+    },
+    "no_javascript": {
+      "h1Visible": true,
+      "words": 539
+    }
+  },
+  "summary": {
+    "pass": 13,
+    "fail": 0,
+    "warn": 0
+  }
+}

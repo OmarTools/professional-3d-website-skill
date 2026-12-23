@@ -151,7 +151,7 @@ p { margin: 0 0 1rem; max-width: 46ch; color: var(--ink-soft); }
 .part[aria-pressed="true"] .num { color: var(--sea); }
 .part[aria-pressed="true"] .name { font-style: italic; }
 
-.switch { display: inline-flex; align-items: center; gap: 0.6rem; font-family: var(--mono); font-size: 0.74rem; margin: 0.4rem 0 1.4rem; cursor: pointer; }
+.switch { display: inline-flex; align-items: center; gap: 0.6rem; min-height: 28px; font-family: var(--mono); font-size: 0.74rem; margin: 0.4rem 0 1.4rem; cursor: pointer; }
 .switch input { accent-color: var(--sea); width: 1rem; height: 1rem; }
 
 .note { border-left: 2px solid var(--brass); padding: 0.2rem 0 0.2rem 1rem; margin-top: 1rem; max-width: 44ch; }
@@ -193,7 +193,7 @@ p { margin: 0 0 1rem; max-width: 46ch; color: var(--ink-soft); }
 .colophon p { font-size: 0.92rem; }
 .colophon a { color: var(--sea); text-underline-offset: 0.2em; }
 .foot { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-top: 3.2rem; padding-top: 1rem; border-top: 1px solid var(--rule); font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.06em; color: var(--ink-soft); }
-.foot a { color: var(--ink); text-underline-offset: 0.2em; }
+.foot a { display: inline-flex; align-items: center; min-height: 28px; color: var(--ink); text-underline-offset: 0.2em; }
 
 .noscript-note { position: relative; z-index: 3; margin: 0 var(--pad) 2rem; padding: 0.8rem 1rem; border: 1px solid var(--rule); font-family: var(--mono); font-size: 0.72rem; background: var(--paper); }
 

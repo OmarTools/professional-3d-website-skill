@@ -1,6 +1,6 @@
-# Professional 3D Website Skill — research, audit, v2.1, and benchmark
+# Professional 3D Website Skill — research, audit, v2.1/v2.2, and benchmark
 
-This repository holds a separate piece of work from the earlier `website-skill-benchmark` project. It audits a supplied 3D website skill against its own research, rebuilds the skill as v2.1, and uses v2.1 to build and test one new 3D website.
+This repository holds a separate piece of work from the earlier `website-skill-benchmark` project. It audits a supplied 3D website skill against its own research, rebuilds the skill as v2.1, uses v2.1 to build and test one new 3D website, then adds current (December 2026) platform facts as v2.2 and a companion testing skill with a runnable browser check.
 
 ## Contents
 
@@ -8,13 +8,18 @@ This repository holds a separate piece of work from the earlier `website-skill-b
 |---|---|
 | `_skill-v2.0/` | The supplied skill, unchanged (`SKILL.md` 86,431 bytes, `README.md`). |
 | `_skill-v2.1/` | Rebuilt skill: `SKILL.md` plus four on-demand reference files, `README.md`, `CHANGELOG.md`. |
+| `_skill-v2.2/` | v2.1 plus current platform and standards facts (checked 23 December 2026): `SKILL.md`, five reference files, `README.md`, `CHANGELOG.md`. |
+| `_skill-web-3d-qa/` | Companion skill: `SKILL.md` and `scripts/qa_check.py`, a 13-check Playwright browser harness. |
 | `research/Research 3D Website Skill.md` | The supplied research transcript, unchanged (1,066,540 characters, 55 messages, sections 1–222). |
 | `reports/research-reading-notes.md` | Reading notes for the whole research file (13 blocks). |
 | `reports/skill-audit.md` | Audit: what v2.0 carries from the research, what it misses, what v2.1 changes, checks and limits. |
 | `reports/v2.1-benchmark.md` | How v2.1 was applied to the benchmark site, the QA evidence, and the result. |
-| `reports/qa-tide-clock.json` | Raw browser check results for the benchmark site. |
+| `reports/qa-tide-clock.json` | Raw browser check results for the benchmark site (`tools/capture_tide_clock.py`). |
+| `reports/v2.2-upgrade.md` | What the December 2026 research found, v2.2 changes, the new QA skill, and the defects its first runs found. |
+| `reports/qa-harness-tide-clock.json` | Result of the companion QA harness on the benchmark site (13 pass, 0 fail, 0 warn). |
 | `sites/tide-clock/` | Benchmark site: Orrin Tidal Instruments, a fictional tide-clock studio. |
 | `screenshots/tide-clock/` | Desktop, mobile, reduced-motion, and no-JavaScript screenshots. |
+| `screenshots/qa-harness/` | Screenshots taken by the QA harness (desktop, mobile, reduced motion, no JavaScript). |
 | `tools/` | Validation, coverage probe, reproducible v2.1 build, and browser capture scripts. |
 
 ## Headline results
@@ -22,6 +27,8 @@ This repository holds a separate piece of work from the earlier `website-skill-b
 - The supplied v2.0 skill implements research up to about section 149 and sections 208–222 (environment chapter), but leaves out most of sections 150–207: interaction systems and editors, persistence, narrative storytelling, creative exploration, composition, typography, generative visual systems, brand identity systems, motion identity, and dynamic identity testing.
 - Evidence: `tools/check_coverage.py` probes 50 topics with 218 terms. v2.0 finds 91. v2.1 (SKILL.md + references) finds 200. The 18 left are synonyms or wording differences, not missing topics.
 - v2.1 keeps the v2.0 text, adds new subsections to chapters 3, 4, 5, 13, 14, 19, 20, 21, and 22, and moves detail into four reference files that are loaded only when a project needs them.
+- v2.2 adds dated platform facts the research file could not contain: Three.js r188 and `WebGPURenderer` status, R3F v9/v10, WebGPU shipping versions, Gaussian-splat renderers and budgets, AI-generated asset gates and license caveats, glTF extension and 3D Tiles status, Core Web Vitals and delivery budgets, WCAG 2.2 and European Accessibility Act scope.
+- The new companion skill `_skill-web-3d-qa/` ran on the benchmark site: first run found two real mobile tap-target defects (a 22 px label and a 17 px link); both were fixed in CSS; the final run passed 13 of 13 checks.
 - v2.1 was then used to build `sites/tide-clock/`: procedural Three.js geometry, a printed canvas dial, three selectable parts, an exploded view, a working gear-train view, a three-finish configurator saved to `localStorage`, a chapter-based camera, keyboard control, reduced-motion and no-WebGL/no-JavaScript fallbacks.
 
 ## Run the benchmark site
@@ -40,10 +47,17 @@ Controls: scroll to move between chapters; drag the instrument to tilt it; click
 ```bash
 python tools/validate_skill.py _skill-v2.0
 python tools/validate_skill.py _skill-v2.1
+python tools/validate_skill.py _skill-v2.2
+python tools/validate_skill.py _skill-web-3d-qa
 python tools/check_coverage.py _skill-v2.0
 python tools/check_coverage.py _skill-v2.1
+python tools/check_coverage.py _skill-v2.2
 python tools/patch_v21.py          # rebuild _skill-v2.1/SKILL.md from the v2.0 snapshot
+python tools/patch_v22.py          # rebuild _skill-v2.2/SKILL.md from the v2.1 snapshot
 python tools/capture_tide_clock.py # screenshots + reports/qa-tide-clock.json (Playwright Chromium)
+
+# companion QA harness (with the site server running on 127.0.0.1:8137):
+python _skill-web-3d-qa/scripts/qa_check.py --url http://127.0.0.1:8137/ --out reports/qa-harness.json --shots screenshots/qa-harness
 ```
 
 ## Honest limits
@@ -51,4 +65,6 @@ python tools/capture_tide_clock.py # screenshots + reports/qa-tide-clock.json (P
 - Orrin Tidal Instruments and the Haldon tide clock are invented for this study. No real business, product, measurement, or quote is claimed. The tide-hand ratio (one turn per 12 h 25 min) is the only real-world fact used, and the site says its motion is illustrative.
 - All browser checks ran in headless Chromium with software WebGL (SwiftShader) on this machine. No physical phone, Safari, Firefox, or real GPU was tested.
 - The coverage probe is a keyword check, not a semantic proof. See `reports/skill-audit.md`.
+- The QA harness checks one page load in headless Chromium: it does not replace interaction tests, manual review, or real-device testing. See `_skill-web-3d-qa/SKILL.md` section 5 and `reports/v2.2-upgrade.md` section 6.
+- Platform facts in v2.2 were checked on 23 December 2026 from official and project sources. Re-check them before relying on them; the reference file has a "how to re-check" table.
 - Screenshots taken under software WebGL can differ slightly in shading from a hardware GPU.
